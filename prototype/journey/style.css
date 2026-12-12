@@ -1,8 +1,20 @@
-
-html { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pinch-zoom; scrollbar-width: none; }
+html {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-x pinch-zoom;
+  scrollbar-width: none;
+}
 body { margin: 0; }
-[data-component="quiz"] { background-image: url("../images/ccd-paper.webp"); }
+[data-component="home"] [data-component="quiz"],
+[data-component="home"] [data-component="quiz"] :is(.grad-top, .grad-bottom) {
+  background: #fbf5eb url("../images/ccd-paper.webp") 0 0 / 320px 320px repeat;
+}
 [data-component="quiz"] .content-text { opacity: 1; }
 [data-component="quiz"] #start-button { pointer-events: auto; }
-[data-component="coffee-cycle"] .background-container video { width:100%; height:100%; object-fit:cover; }
-@media (prefers-reduced-motion: reduce) { .ring-wrap { animation: none; } }
+[data-component="coffee-cycle"] .background-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-component="quiz-wrapper"] .inner-ring { scale: 1.28; }
+[data-component="quiz-wrapper"] .outer-ring { scale: 1.67; }
