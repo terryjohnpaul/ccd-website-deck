@@ -18,3 +18,36 @@ body { margin: 0; }
 }
 [data-component="quiz-wrapper"] .inner-ring { scale: 1.28; }
 [data-component="quiz-wrapper"] .outer-ring { scale: 1.67; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-component="quiz-wrapper"] {
+    --ring-orbit-duration: 100s;
+    --ring-expand-duration: 18s;
+    --ring-outer-scale: 2.05;
+    --ring-play-state: paused;
+  }
+  [data-component="quiz-wrapper"][data-rings-playing] { --ring-play-state: running; }
+  [data-component="quiz-wrapper"] :is(.inner-inner-ring, .inner-ring, .outer-ring) {
+    animation: ccd-ring-orbit var(--ring-orbit-duration) linear var(--orbit-offset, 0s) infinite,
+      ccd-ring-expand var(--ring-expand-duration) cubic-bezier(.45, 0, .55, 1) var(--expand-offset, -2s) infinite;
+    animation-play-state: var(--ring-play-state);
+  }
+  [data-component="quiz-wrapper"] .inner-ring { --orbit-offset: -22s; --expand-offset: -8s; }
+  [data-component="quiz-wrapper"] .outer-ring { --orbit-offset: -44s; --expand-offset: -14s; }
+  [data-component="quiz-wrapper"] .pack-wrap {
+    animation: ccd-packet-upright var(--ring-orbit-duration) linear var(--orbit-offset, 0s) infinite;
+    animation-play-state: var(--ring-play-state);
+  }
+  @keyframes ccd-ring-orbit { from { rotate: 0deg; } to { rotate: -360deg; } }
+  @keyframes ccd-packet-upright { from { rotate: 0deg; } to { rotate: 360deg; } }
+  @keyframes ccd-ring-expand {
+    0% { scale: .85; opacity: 0; }
+    18% { opacity: 1; }
+    72% { opacity: 1; }
+    100% { scale: var(--ring-outer-scale); opacity: 0; }
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  [data-component="quiz-wrapper"] { --ring-outer-scale: 2.3; }
+}
