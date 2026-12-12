@@ -1,0 +1,208 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --ccd-button-red: #9f2837;
+  --ccd-button-red-hover: #7e1e2b;
+  --ccd-button-cream: #faead8;
+  --ccd-button-cream-hover: #e9cbb6;
+  --ccd-button-ink: #331e18;
+  --ccd-button-corners: 13px 3px 24px 13px;
+  --ccd-button-compact-corners: 8px 2px 13px 8px;
+  --ccd-button-face: "Bricolage Grotesque", "CCD Inter", Arial, sans-serif;
+  --ccd-button-arrow: url("../images/ccd-button-arrow.svg");
+}
+
+body :is(
+  button:not(.range-product-trigger),
+  .ccd-todays-card-link,
+  .ccd-counter-tag-label,
+  .ccd-hero-action,
+  #ccd-customization .concept-button,
+  #ccd-customization .concept-addons label,
+  #ccd-customization .concept-preparation summary,
+  #cafe-range .range-cart > summary,
+  #subscriptions .ccd-subscription-choice span,
+  #subscriptions .ccd-subscription-drinks summary,
+  #ccd-figma-sections .featured-coffee .button,
+  #ccd-figma-sections .origin-copy .text-link,
+  #workplace .ccd-machine-contact,
+  #ccd-cafe-drawer .ccd-cafe-drawer-delivery a,
+  #ccd-cafe-drawer .ccd-cafe-drawer-nutrition summary
+) {
+  font-family: var(--ccd-button-face);
+}
+
+body :is(
+  .ccd-hero-action,
+  .ccd-counter-cta .ccd-counter-tag-label,
+  .ccd-todays-card-link,
+  #ccd-customization .concept-button,
+  #cafe-range .range-buy,
+  .ccd-subscription-button,
+  .ccd-drink-button,
+  #ccd-figma-sections .product-buy .button,
+  #ccd-figma-sections .featured-coffee .button,
+  #workplace .ccd-machine-contact,
+  #ccd-cafe-drawer .ccd-cafe-drawer-primary
+) {
+  border-radius: var(--ccd-action-corners, var(--ccd-button-corners));
+  font-weight: 700;
+}
+
+body :is(
+  .header-mobile-toggler,
+  .ccd-counter-tag-marker,
+  .ccd-todays-arrow,
+  .concept-gallery-arrow,
+  #cafe-range .range-cart > summary,
+  .ccd-subscription-dialog-header button,
+  #ccd-figma-sections .round-arrow,
+  #ccd-figma-sections .retail-playback,
+  #ccd-figma-sections .event-choices button,
+  #ccd-figma-sections .event-pause,
+  #ccd-figma-sections #shop .tab,
+  #ccd-customization .concept-addons label,
+  #ccd-cafe-drawer .ccd-cafe-drawer-close,
+  #ccd-cafe-drawer .ccd-cafe-drawer-categories button,
+  #ccd-cafe-drawer .ccd-cafe-drawer-add,
+  #ccd-cafe-drawer .ccd-cafe-drawer-quantity button
+) {
+  border-radius: var(--ccd-button-compact-corners);
+}
+
+/* Use one drawn arrow for the text actions and their compact variants. */
+body :is(
+  .ccd-hero-action,
+  .ccd-counter-cta .ccd-counter-tag-label,
+  .ccd-todays-card-link,
+  #ccd-customization .concept-button,
+  #cafe-range .range-buy,
+  .ccd-subscription-button,
+  .ccd-drink-button,
+  #ccd-figma-sections .product-buy .button,
+  #ccd-figma-sections .featured-coffee .button,
+  #ccd-figma-sections .origin-copy .text-link,
+  #workplace .ccd-machine-contact,
+  #ccd-cafe-drawer .ccd-cafe-drawer-primary
+):after {
+  content: "";
+  display: block;
+  width: var(--ccd-arrow-size, 1.2em);
+  height: var(--ccd-arrow-size, 1.2em);
+  flex: none;
+  margin-inline-start: var(--ccd-arrow-gap, auto);
+  background-color: currentColor;
+  mask: var(--ccd-button-arrow) center / contain no-repeat;
+}
+
+body :is(
+  .ccd-hero-action, .ccd-todays-card-link, .ccd-counter-cta .ccd-counter-tag-label,
+  #cafe-range .range-buy, #ccd-cafe-drawer .ccd-cafe-drawer-primary
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body .ccd-hero-action { gap: 16px; padding-inline: 18px; }
+body .ccd-counter-tag-marker { display: none; }
+body .ccd-counter-tag-label { font-size: clamp(12px, 1.16vw, 17px); }
+
+body :is(
+  .ccd-subscription-button > span[aria-hidden],
+  #ccd-customization .concept-button--secondary > span[aria-hidden],
+  #workplace .ccd-machine-contact > span[aria-hidden],
+  #ccd-figma-sections .origin-copy .text-link > span[aria-hidden]
+) { display: none; }
+
+body :is(.concept-gallery-arrow, #ccd-figma-sections .round-arrow) {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0;
+}
+body :is(.concept-gallery-arrow, #ccd-figma-sections .round-arrow)::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask: var(--ccd-button-arrow) center / contain no-repeat;
+}
+body :is([data-concept-direction="-1"], [data-scroll="-1"], [data-testimonial="-1"])::after {
+  transform: rotate(180deg);
+}
+
+body :is(
+  .ccd-hero-action--primary,
+  #ccd-customization .concept-button--primary,
+  #cafe-range .range-buy,
+  #ccd-figma-sections .product-buy .button,
+  #ccd-figma-sections .featured-coffee .button,
+  #ccd-cafe-drawer .ccd-cafe-drawer-primary:enabled
+) {
+  background-color: var(--ccd-button-red);
+  color: #fff;
+}
+
+body :is(
+  .ccd-hero-action--primary,
+  #ccd-customization .concept-button--primary,
+  #cafe-range .range-buy,
+  #ccd-figma-sections .product-buy .button,
+  #ccd-figma-sections .featured-coffee .button,
+  #ccd-cafe-drawer .ccd-cafe-drawer-primary:enabled
+):hover {
+  background-color: var(--ccd-button-red-hover);
+}
+
+body #cafe-range .range-buy { border-color: var(--ccd-button-red); }
+body #cafe-range .range-buy:hover { border-color: var(--ccd-button-red-hover); }
+
+body :is(
+  #ccd-customization .concept-button--secondary,
+  #cafe-range .range-cart > summary,
+  #ccd-cafe-drawer .ccd-cafe-drawer-add
+) {
+  border-color: var(--ccd-button-red);
+  color: var(--ccd-button-red);
+}
+body #ccd-customization .concept-button--primary { border-color: transparent; }
+body #ccd-cafe-drawer .ccd-cafe-drawer-add:hover {
+  background-color: var(--ccd-button-red);
+  color: #fff;
+}
+
+body #workplace .ccd-machine-contact {
+  background-color: var(--ccd-button-cream);
+  color: var(--ccd-button-ink);
+}
+body #workplace .ccd-machine-contact:is(:hover, :focus-visible) {
+  background-color: var(--ccd-button-cream-hover);
+  color: var(--ccd-button-ink);
+}
+
+.ccd-counter-cta { --tag-red: var(--ccd-button-red); }
+.ccd-counter-cta:hover { --tag-red: var(--ccd-button-red-hover); }
+.ccd-counter-cta .ccd-counter-tag-label { clip-path: none; padding-inline: .85em; }
+
+@media (max-width: 610px) {
+  #cafe-range .range-buy {
+    --ccd-action-corners: var(--ccd-button-compact-corners);
+    --ccd-arrow-size: 11px;
+    gap: 4px;
+  }
+  .ccd-counter-cta .ccd-counter-tag-label { padding-inline: .45em; }
+}
+@media (max-width: 380px) {
+  #cafe-range .range-product-details { column-gap: 4px; }
+  body #cafe-range .range-buy {
+    --ccd-arrow-size: 10px;
+    gap: 3px;
+    padding-inline: 4px;
+  }
+}

@@ -1,0 +1,50 @@
+.ccd-opening-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #fffaf3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 650ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 650ms;
+}
+
+.ccd-opening-loader.is-playing {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+
+.ccd-opening-loader svg {
+  display: block;
+  width: clamp(92px, 12vw, 152px);
+  height: auto;
+  overflow: hidden;
+}
+
+.ccd-opening-loader .ccd-fill-wave {
+  transform: translateY(-67px);
+}
+
+.ccd-opening-loader.is-playing .ccd-fill-wave {
+  animation: ccd-fill-rise 2.65s cubic-bezier(.43, .14, .42, .98) both;
+}
+
+@keyframes ccd-fill-rise {
+  0% { transform: translateY(240px); }
+  70%, 100% { transform: translateY(-67px); }
+}
+
+html.ccd-opening-active {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccd-opening-loader {
+    display: none;
+  }
+}

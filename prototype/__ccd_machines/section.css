@@ -1,0 +1,302 @@
+@font-face {
+  font-family: "CCD Machine Anton";
+  src: url("/ccd-website-deck/prototype/__ccd_machines/anton.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CCD Machine Inter";
+  src: url("/ccd-website-deck/prototype/__ccd_machines/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.ccd-machines {
+  --machine-cream: #d9b8a0;
+  --machine-brown: #221710;
+  --machine-gutter: clamp(20px, 3.08vw, 60px);
+  --machine-ease: cubic-bezier(.645, .045, .355, 1);
+  --machine-panel-height: 100svh;
+  --machine-sticky-top: 0px;
+  --machine-image-scale: .92;
+  background: var(--machine-brown);
+  color: var(--machine-cream);
+  font-family: "CCD Machine Inter", Arial, sans-serif;
+  text-align: left;
+}
+
+.ccd-machines .ccd-machine-copy h2,
+.ccd-machines .ccd-machine-number {
+  margin: 0;
+  color: inherit;
+  font-family: "CCD Machine Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.ccd-machines .ccd-machine-track { position: relative; }
+
+.ccd-machines .ccd-machine-steps {
+  margin-top: calc(-1 * var(--machine-panel-height));
+  padding-block: 50svh;
+  pointer-events: none;
+}
+
+.ccd-machines .ccd-machine-step { height: 175svh; }
+
+.ccd-machines .ccd-machine-sticky {
+  position: sticky;
+  top: var(--machine-sticky-top);
+  display: grid;
+  grid-template-columns: 43.1% minmax(0, 1fr);
+  height: var(--machine-panel-height);
+  overflow: clip;
+  isolation: isolate;
+  background: #160d08;
+}
+
+.ccd-machines .ccd-machine-sticky::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(15 9 6 / 51%);
+  content: "";
+}
+
+.ccd-machines .ccd-machine-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.ccd-machines .ccd-machine-backdrop {
+  position: absolute;
+  inset: -36px;
+  background: center / cover no-repeat;
+  filter: blur(clamp(22px, 3vw, 48px));
+  opacity: 0;
+  transition: opacity .85s ease-in-out;
+}
+
+.ccd-machines .ccd-machine-backdrop[data-active] { opacity: 1; }
+
+.ccd-machines .ccd-machine-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px, 5.6vw, 115px) clamp(16px, 1.6vw, 32px) min(14svh, 9vw) var(--machine-gutter);
+  background: rgb(18 12 9 / 70%);
+  backdrop-filter: blur(24px);
+}
+
+.ccd-machines .ccd-machine-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: clamp(4px, 1.8vw, 40px);
+}
+
+.ccd-machines .ccd-machine-index ol {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: clamp(14px, 1.25vw, 24px);
+  line-height: 1.2;
+}
+
+.ccd-machines .ccd-machine-index li {
+  opacity: .64;
+  transition: opacity .4s ease;
+}
+
+.ccd-machines .ccd-machine-index li[data-active] { opacity: 1; }
+.ccd-machines .ccd-machine-index li > span { margin-right: .3em; }
+
+.ccd-machines .ccd-machine-number {
+  display: flex;
+  flex-shrink: 0;
+  font-size: clamp(62px, 7.6vw, 160px);
+}
+
+.ccd-machines .ccd-machine-number > div { display: grid; }
+
+.ccd-machines :is(.ccd-machine-number span, .ccd-machine-tags p) {
+  grid-area: 1 / 1;
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 30%;
+  transition: opacity .4s ease, filter .4s ease, translate .7s var(--machine-ease);
+}
+
+.ccd-machines :is(.ccd-machine-number span, .ccd-machine-tags p)[data-passed] {
+  translate: 0 -30%;
+}
+
+.ccd-machines :is(.ccd-machine-number span, .ccd-machine-tags p)[data-active] {
+  opacity: 1;
+  filter: none;
+  translate: 0 0;
+}
+
+.ccd-machines .ccd-machine-rule {
+  height: 1px;
+  margin-top: clamp(18px, 2.3vw, 45px);
+  background: rgb(217 184 160 / 12%);
+}
+
+.ccd-machines .ccd-machine-rule span {
+  display: block;
+  height: 100%;
+  background: var(--machine-cream);
+  scale: var(--machine-progress, 0) 1;
+  transform-origin: left;
+}
+
+.ccd-machines .ccd-machine-tags {
+  display: grid;
+  min-width: 0;
+  align-items: end;
+  margin-bottom: clamp(16px, 2.1vw, 36px);
+}
+
+.ccd-machines .ccd-machine-tags p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+}
+
+.ccd-machines .ccd-machine-tags span {
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--machine-cream);
+  color: #34251d;
+  font-size: clamp(12px, .98vw, 18px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ccd-machines .ccd-machine-copy {
+  border-top: 1px solid rgb(217 184 160 / 12%);
+  padding-top: clamp(12px, 1.4vw, 24px);
+}
+
+.ccd-machines .ccd-machine-copy h2 {
+  font-size: clamp(48px, 5.5vw, 114px);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ccd-machines .ccd-machine-copy p {
+  margin: 10px 0 0;
+  color: #f5e3d3;
+  font-size: clamp(15px, 1.25vw, 21px);
+  line-height: 1.4;
+}
+
+.ccd-machines .ccd-machine-photos {
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+  container-type: size;
+}
+
+.ccd-machines .ccd-machine-photo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  translate: 0 100%;
+  transition: opacity 1.15s cubic-bezier(.77, 0, .175, 1), translate 1s var(--machine-ease);
+}
+
+.ccd-machines .ccd-machine-photo[data-passed] { translate: 0 -100%; }
+.ccd-machines .ccd-machine-photo[data-active] { opacity: 1; translate: 0 0; }
+
+.ccd-machines .ccd-machine-art {
+  position: relative;
+  width: calc(var(--machine-image-scale) * min(calc(100% - 2 * clamp(6px, 1.1vw, 20px)), 104svh, 138cqh));
+  translate: 0 var(--machine-image-offset, 0%);
+}
+
+.ccd-machines .ccd-machine-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ccd-machines .ccd-machine-contact {
+  position: absolute;
+  bottom: clamp(5px, 2.2%, 18px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  translate: -50% 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: clamp(6px, 1vw, 14px) clamp(12px, 1.6vw, 26px);
+  background: #f5e3d3;
+  color: #271a13;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.ccd-machines .ccd-machine-contact:is(:hover, :focus-visible) {
+  border-color: #f5e3d3;
+  background: #271a13;
+  color: #f5e3d3;
+}
+
+.ccd-machines .ccd-machine-contact:focus-visible {
+  outline: 2px solid #f5e3d3;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .ccd-machines {
+    --machine-sticky-top: clamp(64px, 12svh, 100px);
+    --machine-panel-height: calc(100svh - var(--machine-sticky-top));
+    --machine-gutter: clamp(14px, 3.85vw, 36px);
+    --machine-image-scale: 1;
+  }
+
+  .ccd-machines .ccd-machine-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .ccd-machines .ccd-machine-info {
+    padding: 10px var(--machine-gutter) clamp(18px, 9svh, 76px);
+    background: var(--machine-brown);
+    backdrop-filter: none;
+  }
+
+  .ccd-machines .ccd-machine-number { font-size: clamp(48px, 7.5svh, 75px); }
+  .ccd-machines .ccd-machine-index ol { gap: 9px; font-size: clamp(12px, 2.8vw, 17px); }
+  .ccd-machines .ccd-machine-rule { margin-block: clamp(12px, 4svh, 34px) 14px; }
+  .ccd-machines .ccd-machine-tags { margin-bottom: 12px; }
+  .ccd-machines .ccd-machine-tags span { font-size: clamp(12px, 3.6vw, 14px); }
+  .ccd-machines .ccd-machine-copy { padding: 0; border: 0; }
+  .ccd-machines .ccd-machine-copy h2 { font-size: clamp(32px, 7.5vw, 60px); }
+  .ccd-machines .ccd-machine-copy p { margin-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccd-machines :is(.ccd-machine-index li, .ccd-machine-number span, .ccd-machine-tags p,
+                    .ccd-machine-photo, .ccd-machine-backdrop,
+                    .ccd-machine-contact) { transition: none; }
+}

@@ -1,0 +1,50 @@
+[data-taxi-view]:has(> #ccd-figma-sections) > .ccd-todays-menu {
+  padding-block-end: clamp(28px, 4.5vw, 76px);
+}
+
+[data-taxi-view] > #ccd-customization {
+  padding-block: clamp(40px, 5vw, 80px);
+}
+
+[data-taxi-view] > #cafe-range {
+  padding-block-end: clamp(60px, 5vw, 80px);
+}
+
+#ccd-figma-sections > .menu-section {
+  background-color: #fff;
+}
+
+@media (min-width: 1024px) {
+  [data-taxi-view]:has(> #ccd-figma-sections) > .ccd-todays-menu,
+  [data-taxi-view] > #ccd-customization,
+  [data-taxi-view] > #cafe-range,
+  #ccd-figma-sections > :is(.roastery, .menu-section, .events, .collection, .testimonials) {
+    min-block-size: 100svh;
+    align-content: center;
+  }
+
+  #ccd-figma-sections > .retail-banner .retail-panel,
+  #ccd-figma-sections > .origin,
+  #ccd-figma-sections > .site-footer {
+    min-block-size: 100svh;
+  }
+
+  #ccd-figma-sections > .manifesto {
+    min-block-size: 100svh;
+    grid-auto-rows: minmax(clamp(340px, 33.333vw, 480px), 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  #ccd-figma-sections > .roastery {
+    min-block-size: max(953px, 100svh);
+  }
+
+  #ccd-figma-sections > .menu-section {
+    min-block-size: max(920px, 100svh);
+  }
+
+  #ccd-figma-sections > .collection {
+    min-block-size: max(756px, 100svh);
+  }
+}

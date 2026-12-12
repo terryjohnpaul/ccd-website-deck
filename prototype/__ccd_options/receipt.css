@@ -1,0 +1,22 @@
+.concept[data-ccd-order-receipt] { min-height: 0; }
+[data-ccd-order-receipt] #concept-title { font-size: clamp(48px, 8vw, 120px); }
+[data-ccd-order-receipt] .option-receipt {
+  max-width: 300px;
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #d8c7b6;
+  border-top: 4px solid #a8242a;
+  background: #fffaf3;
+  box-shadow: 0 7px 16px #2d17121a;
+}
+[data-ccd-order-receipt] .option-receipt h4 { margin: 0; font-size: 16px; }
+[data-ccd-order-receipt] .option-receipt ul { margin: 8px 0; padding-left: 1.15em; font-size: 13px; }
+[data-ccd-order-receipt] .option-receipt .receipt-total { border-top: 1px dashed #cdb399; padding-top: 8px; margin: 12px 0; }
+[data-ccd-order-receipt] .option-receipt .concept-status:empty { display: none; }
+[data-ccd-order-receipt] .option-receipt .concept-button { width: 100%; }
+
+@media (max-width: 700px) {
+  .concept[data-ccd-order-receipt] { grid-template: auto / minmax(0, 1fr); gap: 14px; }
+  [data-ccd-order-receipt] .concept-lead { padding: 0; }
+  [data-ccd-order-receipt] #concept-title { margin-bottom: 12px; }
+}

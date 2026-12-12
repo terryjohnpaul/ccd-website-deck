@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "CCD Concept Display";
+  src: url("../fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "CCD Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.concept-preview, .concept-preview *, .concept, .concept * { box-sizing: border-box; }
+.concept-preview, .concept {
+  --concept-red: #a8242a;
+  --concept-ink: #2d1712;
+  --concept-green: #007e39;
+  --font-heading: "CCD Concept Display", Impact, sans-serif;
+  margin: 0;
+  background: #fbf5eb;
+  color: var(--concept-ink);
+  font: 400 16px/1.55 "CCD Inter", Arial, sans-serif;
+}
+.concept-preview :focus-visible,
+.concept :focus-visible { outline: 2px solid #a8242a; outline-offset: 4px; }
+.concept [hidden] { display: none; }
+.ccd-drink-story[hidden] { display: none; }
+.concept-header {
+  padding: 18px clamp(20px, 4vw, 70px);
+}
+.concept-header a, .concept-preparation summary { color: var(--concept-red); font-size: 14px; font-weight: 650; text-underline-offset: 4px; }
+.concept {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, .92fr);
+  gap: clamp(20px, 3vw, 60px);
+  align-items: center;
+  padding: clamp(24px, 4svh, 54px) clamp(20px, 4vw, 70px);
+  min-block-size: 100svh;
+  overflow: hidden;
+}
+.concept-lead { padding-block: 16px 44px; }
+.concept-lead #concept-title {
+  margin: 0 0 25px;
+  color: var(--concept-red);
+  font: 400 clamp(62px, 10vw, 170px)/.92 var(--font-heading);
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.concept-lead #concept-title span { color: #7a231c; }
+.concept-lead p { font-size: 13px; font-weight: 600; color: #62483e; }
+.concept-lead .concept-status { color: #285333; min-height: 1.55em; }
+.concept-gallery {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.concept-gallery::-webkit-scrollbar { display: none; }
+.concept-gallery:focus-visible { outline-offset: -3px; }
+.concept-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: clamp(280px, 72svh, 850px);
+  margin: 0;
+  scroll-snap-align: center;
+}
+.concept-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.concept-gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+}
+.concept-gallery-arrow, .concept-dot {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--concept-red);
+  font: inherit;
+  cursor: pointer;
+}
+.concept-gallery-arrow { font-size: 21px; }
+.concept-gallery-arrow:disabled { opacity: .35; cursor: default; }
+.concept-dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--concept-red);
+  border-radius: 0;
+}
+.concept-dot[aria-current="true"]::before { background: var(--concept-red); transform: scale(1.35); }
+.concept-details { min-width: 0; }
+.concept-details :is(h2, h3) {
+  margin: 0 0 10px;
+  font: 400 clamp(28px, 3vw, 51px)/1.06 var(--font-heading);
+}
+.concept-details > p { margin: 0 0 12px; }
+.concept-origin { color: var(--concept-green); font-weight: 700; font-size: 14px; }
+.concept-options { min-width: 0; margin: 16px 0; padding: 0; border: 0; }
+.concept-options legend { font-size: 14px; font-weight: 750; margin-bottom: 8px; }
+.concept-addons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.concept-addons label {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid #d8c7b6;
+  border-radius: var(--ccd-button-compact-corners, 8px 8px 0 8px);
+  background: #fffbf5;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.concept-addons label:has(input:checked) { border-color: var(--ccd-button-red, #c4002b); background: #f7e6de; }
+.concept-addons label:focus-within { outline: 2px solid var(--ccd-button-red, #c4002b); outline-offset: 2px; }
+.concept-addons input {
+  appearance: auto;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ccd-button-red, #c4002b);
+}
+.concept-addons img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px 5px 0 5px; }
+.concept-addons label span { padding: 0 3px 3px; }
+.concept-addons label strong { display: block; margin-top: 3px; }
+.concept-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--concept-red);
+  border-radius: 0;
+  font: 650 15px/1.25 "CCD Inter", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.concept-button--primary { min-width: min(100%, 220px); justify-content: space-between; background: var(--concept-red); color: white; }
+.concept-button--primary span { padding-left: 12px; border-left: 1px solid #ffffff80; font-variant-numeric: tabular-nums; }
+.concept-button--primary:hover { background: #7a231c; }
+.concept-button--secondary { background: transparent; color: var(--concept-red); }
+.concept-button--secondary:hover { background: #f5e2d9; }
+.concept-delivery { display: flex; flex-wrap: wrap; gap: 8px; }
+.concept-preparation { margin-top: 9px; font-size: 14px; }
+.concept-preparation summary { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; cursor: pointer; }
+.concept-preparation summary::after { content: "+" / ""; }
+.concept-preparation[open] summary::after { content: "−" / ""; }
+.concept-preparation p { margin: 0; }
+
+@media (max-width: 1020px) {
+  .concept { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .concept-details { grid-column: 1 / -1; max-width: 48ch; }
+  .concept-slide { height: clamp(260px, 54svh, 540px); }
+}
+@media (max-width: 580px) {
+  .concept { grid-template-columns: 1fr; }
+  .concept-lead { padding-block: 0; }
+  .concept-slide { height: clamp(240px, 49svh, 440px); }
+  .concept-details { padding-top: 0; }
+}
